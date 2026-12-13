@@ -11,9 +11,9 @@ FROM node:26-alpine
 RUN apk add age envsubst nginx minio-client && ln -s /usr/bin/mcli /usr/bin/mc
 COPY --from=ghcr.io/juanfont/headscale:v0.29.8 ko-app/headscale /usr/bin/headscale
 COPY --from=litestream /litestream /usr/bin/litestream
-COPY --from=ghcr.io/tale/headplane:0.8.2 /app/build /opt/headplane/build
-COPY --from=ghcr.io/tale/headplane:0.8.2 /app/drizzle /opt/headplane/drizzle
-COPY --from=ghcr.io/tale/headplane:0.8.2 /var/lib/headplane /var/lib/headplane
+COPY --from=ghcr.io/tale/headplane:0.8.3 /app/build /opt/headplane/build
+COPY --from=ghcr.io/tale/headplane:0.8.3 /app/drizzle /opt/headplane/drizzle
+COPY --from=ghcr.io/tale/headplane:0.8.3 /var/lib/headplane /var/lib/headplane
 WORKDIR /etc/headscale
 VOLUME /var/lib/headscale
 COPY entrypoint.sh litestream-entrypoint.sh config.template.yaml config-oidc.template.yaml config-headplane.template.yaml litestream-headplane.template.yaml nginx.template.conf ./
